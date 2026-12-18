@@ -12,6 +12,11 @@ scientific validation and local performance measurements remain in
   version checks, benchmark smoke tests, and profiler smoke tests.
 - SHA-256 verification of official Zig compiler archives used by CI.
 
+### Changed
+
+- The required and tested toolchain is now Zig 0.17.1 (previously 0.16.0).
+  CLI behaviour and output formats are unchanged.
+
 ## [0.1.1] - 2026-08-17
 
 ### Added

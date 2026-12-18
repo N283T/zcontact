@@ -1,7 +1,7 @@
 const std = @import("std");
 
 pub const Field = struct {
-    bytes: [32]u8 = [_]u8{0} ** 32,
+    bytes: [32]u8 = @splat(0),
     len: u8 = 0,
 
     pub fn init(value: []const u8) !Field {

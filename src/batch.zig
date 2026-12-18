@@ -470,7 +470,7 @@ test "parallel batch writes deterministic outputs and manifest" {
     const io = std.testing.io;
     var tmp = std.testing.tmpDir(.{});
     defer tmp.cleanup();
-    try tmp.dir.createDir(io, "in", @enumFromInt(0o755));
+    try tmp.dir.createDir(io, "in", @fromBackingInt(@intCast(0o755)));
     const pdb =
         "ATOM      1  CA  ALA A   1       0.000   0.000   0.000  1.00 10.00           C  \n" ++
         "ATOM      2  CA  GLY A   2       3.000   0.000   0.000  1.00 10.00           C  \n";

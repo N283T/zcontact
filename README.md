@@ -9,7 +9,7 @@ no runtime dependencies.
 
 ## Build
 
-The tested toolchain is Zig 0.16.0. Zig's pre-1.0 standard-library APIs are
+The tested toolchain is Zig 0.17.1. Zig's pre-1.0 standard-library APIs are
 not guaranteed to remain source-compatible with later releases.
 
 ```sh
