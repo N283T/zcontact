@@ -1,31 +1,33 @@
-# Project Instructions
+# zcontact — atomic and residue contact analysis for biomolecular structures (validated against Gemmi `contact`)
 
-## Project scope
+An independent ZBioKit member, kept as a finished, validated reference implementation and library: maintain it, do not grow its scope. The unified ZBioKit distribution is out of scope.
 
-- This repository is an independent member of the ZBioKit family.
-- Its initial scope is **atomic and residue contact analysis for biomolecular structures**.
-- Keep the command-line tool useful on its own. The unified ZBioKit distribution is out of scope for now.
-- Prefer a small, testable MVP and evolve the interface from concrete use cases rather than building a large framework first.
+## Checks
 
-## Data and validation
+```sh
+zig fmt --check build.zig build.zig.zon src/*.zig tests/*.zig
+zig build test --summary all        # unit tests plus the black-box CLI smoke script
+zig build -Doptimize=ReleaseFast
+scripts/validate_pairs.py STRUCTURE.cif.gz   # Gemmi pair-level oracle
+```
 
-- Local structural-biology test data may be available under `$HOME/pdb`.
-- AlphaFold DB structures under `$HOME/pdb/afdb` are generally clean and are good fixtures for initial correctness and smoke tests.
-- Also test representative experimental PDB/mmCIF structures when behavior depends on alternate locations, insertion codes, missing atoms, multiple models, assemblies, ligands, or other real-world edge cases.
-- Do not modify source datasets under `$HOME/pdb`. Keep small redistributable fixtures in this repository when tests require stable inputs.
-- Established third-party tools may be used as comparison oracles and for benchmarking. Use already-installed tools or project-local/declarative environments; do not install packages globally.
+- `validate_pairs.py` needs the ReleaseFast `zig-out/bin/zcontact` and a `gemmi` executable on `PATH` (or `--gemmi`). Pass means zero missing and zero extra pairs; distance deltas within 0.0055 Å (Gemmi prints 0.01 Å, zcontact 0.001 Å).
+- Validation record, corpus results and benchmarks: `docs/VALIDATION.md`.
 
-## Relationship to sibling projects
+## Reference & data
 
-- Useful sibling repositories may live under `$HOME/ghq/github.com/N283T`, especially `zsasa`, `zdssp`, `zreduce`, and `ztraj`.
-- Inspect them for Zig project layout, parsing approaches, performance techniques, testing patterns, and optimization ideas where useful.
-- Keep this repository self-contained: do not import sibling projects as implementation libraries merely to share convenience code.
-- A deliberate exception is molecular-dynamics file I/O: reusing or depending on `ztraj` may be considered when it materially avoids duplicating format support. Keep that dependency narrow and explicit.
-- Copying a small, well-understood implementation into this repository is preferable to introducing tight cross-repository coupling, but preserve applicable licenses and attribution.
+- Oracle: Gemmi 0.7.4 (`gemmi contact`). Use already-installed tools or project-local/declarative environments; never install packages globally.
+- `$HOME/pdb` is read-only. `$HOME/pdb/afdb` (clean AlphaFold DB models) suits smoke tests; use experimental PDB/mmCIF entries for altlocs, insertion codes, missing atoms, multiple models, assemblies and ligands. Keep small redistributable fixtures in this repository when tests need stable inputs.
 
-## Engineering priorities
+## Invariants
 
-- Correctness and clearly documented scientific definitions come before micro-optimization.
-- Make selection rules, units, cutoffs, atom correspondence, and edge-case behavior explicit in the CLI and documentation.
-- Add tests before or alongside optimization. Benchmark against established tools where practical.
-- Favor deterministic, script-friendly output and stable exit behavior.
+- Selection rules, units, cutoffs, atom correspondence and edge-case behavior are documented in the CLI help and README; keep them in sync with any behavior change.
+
+## Gotchas
+
+- Raw `gemmi contact` output uses different altloc semantics, so `validate_pairs.py` compares against a surrogate mmCIF of zcontact's selected atoms. Conformer policy is tested separately (see `docs/VALIDATION.md`).
+- Gemmi 0.7.4 `contact --count` reports half the actual row count; do not use it.
+
+## Do not
+
+- Do not import sibling ZBioKit repositories as implementation libraries. Copy a small, well-understood implementation instead, preserving licenses and attribution. The one considered exception is molecular-dynamics file I/O via `ztraj`, kept narrow and explicit.
