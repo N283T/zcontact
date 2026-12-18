@@ -27,7 +27,7 @@ pub fn build(b: *std.Build) void {
     const run_step = b.step("run", "Run zcontact");
     const run_cmd = b.addRunArtifact(exe);
     run_cmd.step.dependOn(b.getInstallStep());
-    if (b.args) |args| run_cmd.addArgs(args);
+    run_cmd.addPassthruArgs();
     run_step.dependOn(&run_cmd.step);
 
     const tests = b.addTest(.{ .root_module = mod });
@@ -71,7 +71,7 @@ pub fn build(b: *std.Build) void {
         }),
     });
     const profile_cmd = b.addRunArtifact(profile);
-    if (b.args) |args| profile_cmd.addArgs(args);
+    profile_cmd.addPassthruArgs();
     const profile_step = b.step("profile", "Profile real-file pipeline stages (ReleaseFast)");
     profile_step.dependOn(&profile_cmd.step);
 }
