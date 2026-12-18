@@ -13,18 +13,18 @@ concurrency:
 
 jobs:
   test:
-    name: Zig 0.16.0 (${{ matrix.os }})
+    name: Zig 0.17.1 (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
         include:
           - os: ubuntu-latest
-            zig_archive: zig-x86_64-linux-0.16.0
-            zig_sha256: 70e49664a74374b48b51e6f3fdfbf437f6395d42509050588bd49abe52ba3d00
+            zig_archive: zig-x86_64-linux-0.17.1
+            zig_sha256: 3581863e3cbcfd0fce0efc682ce7e9e93da96668a977791d356a26d2a7e9b17a
           - os: macos-latest
-            zig_archive: zig-aarch64-macos-0.16.0
-            zig_sha256: b23d70deaa879b5c2d486ed3316f7eaa53e84acf6fc9cc747de152450d401489
+            zig_archive: zig-aarch64-macos-0.17.1
+            zig_sha256: 75f1bc7a1e9852f17ec9a0c1895f767c4ec56d46bc8a834920eece1d0359dd8d
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -34,7 +34,7 @@ jobs:
           ZIG_SHA256: ${{ matrix.zig_sha256 }}
         run: |
           curl --fail --location --retry 3 --output zig.tar.xz \
-            "https://ziglang.org/download/0.16.0/${ZIG_ARCHIVE}.tar.xz"
+            "https://ziglang.org/download/0.17.1/${ZIG_ARCHIVE}.tar.xz"
           echo "${ZIG_SHA256}  zig.tar.xz" | shasum -a 256 --check
           tar -xJf zig.tar.xz
           echo "${PWD}/${ZIG_ARCHIVE}" >> "${GITHUB_PATH}"
